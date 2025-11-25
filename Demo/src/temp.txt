@@ -1,0 +1,50 @@
+import { useState, useEffect } from 'react'
+import 'bootstrap/dist/css/bootstrap.min.css';
+import './App.css'
+
+function App() {
+  const [categories, SetCategories] = useState([]);
+
+  useEffect(() => {
+
+    fetch("https://www.themealdb.com/api/json/v1/1/categories.php")
+
+      .then((res) => res.json())
+      .then((data) => {
+        SetCategories(data.categories)
+      })
+
+      .catch((error) => {
+        console.error("error fetching data", error);
+      })
+  }, []);
+
+
+  return (
+    <>
+      <div className="container text-center">
+        <h1>Meal Categorires</h1>
+        <div className='row'>
+          {
+            categories.map((item) => {
+
+              return (
+                <div className="col-md-3 mb-4" key = {item.idcategory}>
+                  <div className="card" style={{ width: "18rem" }}>
+                    <img src={item.strCategoryThumb} class="card-img-top" alt={item.strCategory} />
+                    <div className="card-body">
+                      <h5 className="card-title">{item.strCategory}</h5>
+                      <p className="card-text">{item.strCategoryDescription}</p>
+                    </div>
+                  </div>
+                </div>
+              )
+            })}
+        </div>
+      </div>
+
+    </>
+  )
+}
+
+export default App
